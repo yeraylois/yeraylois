@@ -1,3 +1,12 @@
+#
+# /*************************************************************
+# *   PROJECT : YERAYLOIS GITHUB PROFILE                      *
+# *   FILE    : .github/workflows/snake.yml                   *
+# *   AUTHOR  : Yeray Lois Sanchez                            *
+# *   EMAIL   : yeray.lois@udc.es                             *
+# *************************************************************/
+#
+
 name: Generate Snake Animation
 
 on:
