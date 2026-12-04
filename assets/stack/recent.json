@@ -3,16 +3,16 @@
     "Shell",
     "MaterialUI",
     "Python",
-    "Qt",
     "MQTT",
-    "LoRa"
+    "LoRa",
+    "Qt"
   ],
   "loved": [
     "Bash",
     "C",
     "Git"
   ],
-  "updated_at": "2026-12-03T02:12:09.917104+00:00",
+  "updated_at": "2026-12-04T04:14:46.927992+00:00",
   "repository_scope": "public-private",
   "repositories_scanned": 39,
   "private_repositories_scanned": 38
