@@ -1,18 +1,18 @@
 {
   "recent": [
+    "C++",
+    "C",
     "MaterialUI",
     "Python",
-    "C++",
     "Shell",
-    "Qt",
-    "MQTT"
+    "LoRa"
   ],
   "loved": [
     "Bash",
     "C",
     "Git"
   ],
-  "updated_at": "2026-12-05T11:55:30.255056+00:00",
+  "updated_at": "2026-12-06T11:51:21.555377+00:00",
   "repository_scope": "public-private",
   "repositories_scanned": 39,
   "private_repositories_scanned": 38
