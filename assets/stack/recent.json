@@ -5,14 +5,14 @@
     "C++",
     "C",
     "Shell",
-    "Qt"
+    "MQTT"
   ],
   "loved": [
     "Bash",
     "C",
     "Git"
   ],
-  "updated_at": "2026-12-09T16:39:36.713234+00:00",
+  "updated_at": "2026-12-10T18:06:37.172402+00:00",
   "repository_scope": "public-private",
   "repositories_scanned": 40,
   "private_repositories_scanned": 39
