@@ -1,18 +1,18 @@
 {
   "recent": [
+    "RaspberryPi",
     "MaterialUI",
-    "Python",
-    "C++",
-    "C",
-    "Shell",
-    "MQTT"
+    "Qt",
+    "MQTT",
+    "ESP32",
+    "C++"
   ],
   "loved": [
     "Bash",
     "C",
     "Git"
   ],
-  "updated_at": "2026-12-13T17:37:24.256956+00:00",
+  "updated_at": "2026-12-14T19:10:14.221156+00:00",
   "repository_scope": "public-private",
   "repositories_scanned": 40,
   "private_repositories_scanned": 39
