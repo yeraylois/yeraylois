@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Regression tests for the editorial weekly-project spotlight."""
-
 import unittest
 
 import generate_spotlight
@@ -20,12 +17,14 @@ PROJECT = {
 
 
 class SpotlightTests(unittest.TestCase):
-    def test_spotlight_is_editorial_instead_of_a_card(self) -> None:
+    def test_spotlight_centres_the_project(self) -> None:
         svg = generate_spotlight.build_svg(PROJECT, week=29, theme="dark", lang="es")
         self.assertNotIn("<rect", svg)
         self.assertNotIn("rx=", svg)
         self.assertNotIn("linearGradient", svg)
         self.assertIn("W29", svg)
+        self.assertIn('text-anchor="middle"', svg)
+        self.assertIn("yeraylois/sample ]", svg)
         self.assertIn("SELECCIÓN ACTUAL", svg)
 
     def test_language_variants_use_their_own_copy(self) -> None:

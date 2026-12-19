@@ -1,55 +1,22 @@
-#!/usr/bin/env python3
-"""Generate the bilingual editorial weekly-project spotlight."""
-
-from __future__ import annotations
-
 import datetime as dt
-import html
 import json
 import os
-from pathlib import Path
+from profile_tui import ROOT, WIDTH, INSET, BORDER_Y, MONO, SANS, THEMES, esc, palette, panel, return_glyph
 
-
-ROOT = Path(__file__).resolve().parents[2]
-PROJECTS_FILE = ROOT / ".github" / "spotlight" / "projects.json"
 OUTPUT_DIR = ROOT / "assets" / "spotlight"
 META_FILE = ROOT / ".github" / "spotlight" / "current.json"
+PROJECTS_FILE = ROOT / ".github" / "spotlight" / "projects.json"
+HEIGHT = 86
+NAME_SIZE, BODY_SIZE, STAT_SIZE = 14, 13, 12
+LINE_LEAD, DESC_LEAD, TECH_LEAD = 22, 19, 18
+SANS_ADVANCE = {14: 0.6, 13: 0.53}
+COL_X, RULE_X = 580, 560
+LEFT_W = RULE_X - INSET - 20
+TECH_CHARS = 24
 
-WIDTH = 840
-HEIGHT = 118
-ACCENTS = {("es", "dark"): "#d97757", ("es", "light"): "#d97757", ("en", "dark"): "#9be9a8", ("en", "light"): "#5c6bc0"}
-FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-FONT_MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
-
-THEMES = {
-    "dark": {
-        "line": "#30363d",
-        "text1": "#f0f6fc",
-        "text2": "#8b949e",
-        "quiet": "#6e7681",
-    },
-    "light": {
-        "line": "#d8dee4",
-        "text1": "#1f2328",
-        "text2": "#59636e",
-        "quiet": "#8c959f",
-    },
-}
-
-TECH_COLORS = {
-    "ionic": "#3880ff",
-    "android": "#3ddc84",
-    "sqlite": "#0f80cc",
-    "ansible": "#ee0000",
-    "docker": "#2496ed",
-    "python": "#3776ab",
-    "angular": "#dd0031",
-    "prometheus": "#e6522c",
-    "grafana": "#f46800",
-    "c": "#5c6bc0",
-    "microchip": "#a22846",
-    "embedded": "#f5822a",
-    "zephyr": "#7f4bc4",
+COPY = {
+    "es": {"pick": "SELECCIÓN ACTUAL", "action": "ABRIR REPOSITORIO", "aria": "Proyecto semanal"},
+    "en": {"pick": "CURRENT PICK", "action": "OPEN REPOSITORY", "aria": "Weekly project"},
 }
 
 
@@ -61,78 +28,70 @@ def short_repo(url: str) -> str:
     return path
 
 
-def wrap_text(text: str, max_chars: int = 100, max_lines: int = 2) -> list[str]:
-    words = text.split()
-    lines: list[str] = []
-    current = ""
-    for word in words:
-        candidate = f"{current} {word}".strip()
-        if len(candidate) <= max_chars:
-            current = candidate
-            continue
-        if current:
-            lines.append(current)
-        current = word
-        if len(lines) == max_lines:
-            break
-    if current and len(lines) < max_lines:
-        lines.append(current)
-    if len(lines) == max_lines and words and " ".join(lines) != text:
-        lines[-1] = lines[-1].rstrip(".") + "…"
-    return lines or [""]
+def fit(text: str, size: int, width: float = LEFT_W) -> str:
+    max_chars = int(width // (size * SANS_ADVANCE[size]))
+    text = " ".join(text.split())
+    if len(text) <= max_chars:
+        return text
+    cut = text[: max_chars - 1]
+    cut = cut[: cut.rfind(" ")] if " " in cut else cut
+    return cut.rstrip(" ,.;:") + "…"
 
 
-def tech_signature(tech_items: list[dict], text_fill: str) -> str:
-    x = 132
-    parts: list[str] = []
-    for item in tech_items:
-        label = html.escape(item.get("label", "").upper())
-        color = TECH_COLORS.get(item.get("id", "").lower(), "#8b949e")
-        parts.append(f'<line x1="{x}" y1="100" x2="{x + 12}" y2="100" stroke="{color}" stroke-width="2"/>')
-        parts.append(
-            f'<text x="{x + 18}" y="103" fill="{text_fill}" font-size="9" '
-            f'font-family="{FONT_MONO}" letter-spacing="0.8">{label}</text>'
-        )
-        x += 34 + max(34, int(len(item.get("label", "")) * 6.2))
-    return "".join(parts)
+def balance(text: str, size: int, width: float = LEFT_W) -> list[str]:
+    max_chars = int(width // (size * SANS_ADVANCE[size]))
+    words = " ".join(text.split()).split(" ")
+    if len(" ".join(words)) <= max_chars:
+        return [" ".join(words)]
+    splits = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words))]
+    lines = list(min(splits, key=lambda pair: max(len(pair[0]), len(pair[1]))))
+    assert max(map(len, lines)) <= max_chars, f"description too long for two lines: {text!r}"
+    return lines
+
+
+def clip(text: str, max_chars: int) -> str:
+    return text if len(text) <= max_chars else text[: max_chars - 1].rstrip() + "…"
 
 
 def build_svg(project: dict, week: int, theme: str, lang: str) -> str:
-    colors = THEMES[theme]
-    raw_name = project.get("name", "")
-    name = html.escape(raw_name)
-    raw_description = project.get(f"description_{lang}", project.get("description", ""))
-    descriptions = [html.escape(line) for line in wrap_text(raw_description)]
-    repo = html.escape(short_repo(project.get("repo", "")))
+    c = palette(theme, lang)
+    copy = COPY[lang]
+    name = fit(project.get("name", ""), NAME_SIZE)
+    description = project.get(f"description_{lang}", project.get("description", ""))
+    lines = balance(description, BODY_SIZE)
+    extra = (len(lines) - 1) * DESC_LEAD
+    repo = short_repo(project.get("repo", ""))
     tech_items = project.get("tech") if isinstance(project.get("tech"), list) else []
-    accent = ACCENTS[(lang, theme)]
+    stat = " / ".join(item["label"] for item in tech_items if item.get("label"))
+    week_token = f"W{week:02d}"
 
-    pick_label = "SELECCIÓN ACTUAL" if lang == "es" else "CURRENT PICK"
-    action = "ABRIR REPOSITORIO" if lang == "es" else "OPEN REPOSITORY"
-    aria_prefix = "Proyecto semanal" if lang == "es" else "Weekly project"
-    description_svg = "".join(
-        f'<text x="132" y="{58 + index * 17}" fill="{colors["text2"]}" '
-        f'font-size="12" font-family="{FONT}">{line}</text>'
-        for index, line in enumerate(descriptions)
+    height = HEIGHT + extra
+    mid = (BORDER_Y + height - 0.5) / 2
+
+    name_y = mid - (LINE_LEAD + extra - 0.7 * NAME_SIZE) / 2 + 0.5
+    x, anchor = ((INSET + RULE_X - 20) / 2, "middle")
+    labels = [clip(item["label"], TECH_CHARS) for item in tech_items if item.get("label")]
+    rows = labels[:2] + [f"+{len(labels) - 2}"] if len(labels) > 3 else labels
+    tech = "\n".join(
+        f'  <text x="{COL_X}" y="{mid + 4 + (i - (len(rows) - 1) / 2) * TECH_LEAD:g}" fill="{c["label"]}" font-family=\'{MONO}\' font-size="{STAT_SIZE}" letter-spacing="0.2">{esc(row)}</text>'
+        for i, row in enumerate(rows)
     )
-    technologies = tech_signature(tech_items, colors["text2"])
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="{aria_prefix}: {name}">
-  <line x1="0" y1="1" x2="{WIDTH}" y2="1" stroke="{colors['line']}"/>
-  <line x1="0" y1="1" x2="64" y2="1" stroke="{accent}" stroke-width="2"/>
-  <line x1="102" y1="20" x2="102" y2="100" stroke="{colors['line']}"/>
-
-  <text x="0" y="34" fill="{colors['text1']}" font-size="14" font-family="{FONT_MONO}" font-weight="650">W{week:02d}</text>
-  <text x="0" y="52" fill="{colors['quiet']}" font-size="9" font-family="{FONT_MONO}" letter-spacing="0.8">{pick_label}</text>
-
-  <text x="132" y="34" fill="{colors['text1']}" font-size="14" font-family="{FONT}" font-weight="650">{name}</text>
-  <text x="{WIDTH}" y="33" fill="{colors['quiet']}" font-size="9" font-family="{FONT_MONO}" text-anchor="end" letter-spacing="0.8">{repo}</text>
-  {description_svg}
-  {technologies}
-  <text x="{WIDTH - 24}" y="103" fill="{colors['quiet']}" font-size="9" font-family="{FONT_MONO}" text-anchor="end" letter-spacing="0.8">{action}</text>
-  <text x="{WIDTH}" y="105" fill="{accent}" font-size="16" font-family="{FONT}" text-anchor="end">↗</text>
+    body = "\n".join(
+        f'  <text x="{x:g}" y="{name_y + LINE_LEAD + i * DESC_LEAD:g}" text-anchor="{anchor}" fill="{c["body"]}" font-family=\'{SANS}\' font-size="{BODY_SIZE}">{esc(text)}</text>'
+        for i, text in enumerate(lines)
+    )
+    aria = f"{copy['aria']} {week_token}, {copy['pick']}: {project.get('name', '')}. {description} {stat}. {repo}, {copy['action']}"
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" viewBox="0 0 {WIDTH} {height}" role="img" aria-label="{esc(aria)}">
+{panel(c, copy['pick'], height - 0.5, week_token, suffix=f"  {repo}")}
+  <text x="{x:g}" y="{name_y:g}" text-anchor="{anchor}" fill="{c['text']}" font-family='{SANS}' font-size="{NAME_SIZE}" font-weight="600">{esc(name)}</text>
+{body}
+  <path d="M{RULE_X} {mid - 24:g}V{mid + 24:g}" stroke="{c['line']}" stroke-width="1"/>
+{tech}
+{return_glyph(c, mid)}
 </svg>
 """
+    assert "\u2014" not in svg and "\u00b7" not in svg
+    return svg
 
 
 def select_project(projects: list[dict], week: int) -> tuple[int, dict]:
