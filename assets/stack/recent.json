@@ -1,18 +1,18 @@
 {
   "recent": [
-    "Python",
     "JavaScript",
-    "MaterialUI",
-    "ESP32",
+    "Python",
+    "Qt",
+    "MQTT",
     "RaspberryPi",
-    "MQTT"
+    "ESP32"
   ],
   "loved": [
     "Bash",
     "C",
     "Git"
   ],
-  "updated_at": "2026-12-18T09:33:18.698242+00:00",
+  "updated_at": "2026-12-19T09:10:17.123170+00:00",
   "repository_scope": "public-private",
   "repositories_scanned": 42,
   "private_repositories_scanned": 42
