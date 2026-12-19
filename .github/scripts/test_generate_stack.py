@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-"""Regression tests for the local stack icon catalog and renderer."""
-
 import hashlib
 import json
 import unittest
@@ -60,7 +57,7 @@ class StackIconTests(unittest.TestCase):
         )
         self.assertEqual("", icon)
 
-    def test_stack_uses_editorial_rows_instead_of_a_card(self) -> None:
+    def test_stack_lists_packages_in_three_columns(self) -> None:
         svg = generate_stack.build_svg(
             ["Python"], ["C"], self.icons, theme="dark", lang="es"
         )
@@ -69,6 +66,8 @@ class StackIconTests(unittest.TestCase):
         self.assertNotIn("<animate", svg)
         self.assertIn("ACTUAL", svg)
         self.assertIn("BASE", svg)
+        self.assertIn("2 PAQUETES", svg)
+        self.assertEqual(svg.count(">ESTADO<"), 3)
 
 
 if __name__ == "__main__":

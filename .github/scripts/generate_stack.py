@@ -8,46 +8,20 @@
  *************************************************************/
 """
 
-from __future__ import annotations
-
 import base64
 import html
 import json
 import re
-from pathlib import Path
+from profile_tui import ROOT, WIDTH, MONO, MONO_ADVANCE, INSET, LABEL_SIZE, LABEL_TRACK, palette, panel, text_width, label
 
-ROOT = Path(__file__).resolve().parents[2]
-OUTPUT_DIR = ROOT / "assets" / "stack"
-ICONS_DIR = ROOT / "assets" / "icons" / "catalog"
-TECH_YAML = ROOT / "assets" / "tech_icons.yml"
-STACK_DATA = ROOT / "assets" / "stack" / "recent.json"
-
-WIDTH = 840
-HEIGHT = 128
-ACCENTS = {("es", "dark"): "#d97757", ("es", "light"): "#d97757", ("en", "dark"): "#9be9a8", ("en", "light"): "#5c6bc0"}
-ICON_SIZE = 26
-
-FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-FONT_MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 PROJECT = "YERAYLOIS GITHUB PROFILE"
 AUTHOR = "Yeray Lois Sanchez"
 EMAIL = "yerayloissanchez@gmail.com"
 BANNER_WIDTH = 61
 
-THEMES = {
-    "dark": {
-        "bg": "#0d1117",
-        "text1": "#e6edf3",
-        "text2": "#7d8590",
-        "border": "#30363d",
-    },
-    "light": {
-        "bg": "#ffffff",
-        "text1": "#1f2328",
-        "text2": "#656d76",
-        "border": "#d1d9e0",
-    },
-}
+ICONS_DIR = ROOT / "assets" / "icons" / "catalog"
+TECH_YAML = ROOT / "assets" / "tech_icons.yml"
+STACK_DATA = ROOT / "assets" / "stack" / "recent.json"
 
 TECH_COLORS = {
     "bash": "#4EAA25",
@@ -172,7 +146,6 @@ def load_tech_icons() -> tuple[dict[str, str], str]:
 
 
 def is_badge_svg(svg_text: str) -> bool:
-    """Reject horizontal Shields badges masquerading as square tech icons."""
     normalized = svg_text.lower()
     return (
         'shape-rendering="crispedges"' in normalized
@@ -187,7 +160,7 @@ def embed_local_icon(rel_path: str, fill_color: str | None = None) -> str:
     svg_text = icon_path.read_text(encoding="utf-8")
     if is_badge_svg(svg_text):
         return ""
-    # Embedded SVGs render more reliably without XML prologs or leading comments.
+
     svg_text = re.sub(r"^\s*<\?xml[^>]*>\s*", "", svg_text)
     svg_text = re.sub(r"^\s*<!--.*?-->\s*", "", svg_text, flags=re.DOTALL)
     if fill_color:
@@ -229,81 +202,77 @@ def build_icon_element(tech: str, x: int, y: int, size: int, icons_map: dict[str
     )
 
 
-def build_ledger_items(
-    techs: list[str],
-    icons_map: dict[str, str],
-    row_y: int,
-    start_x: int,
-) -> str:
-    if not techs:
-        return ""
+COPY = {
+    "en": {"count": "{n} PACKAGES", "name": "PACKAGE", "status": "STATUS", "recent": "CURRENT", "loved": "CORE"},
+    "es": {"count": "{n} PAQUETES", "name": "PAQUETE", "status": "ESTADO", "recent": "ACTUAL", "loved": "BASE"},
+}
 
-    slot_width = (WIDTH - start_x) / len(techs)
+NAME_SIZE = 13
+COLUMNS = 3
+GUTTER = 40
+HEAD_Y = 38
+RULE_Y = 48.5
+FIRST_Y = 74
+PITCH = 30
+ROW_ICON = 18
+
+
+def column_x(index: int) -> tuple[float, float]:
+    width = (WIDTH - 2 * INSET - (COLUMNS - 1) * GUTTER) / COLUMNS
+    x0 = INSET + index * (width + GUTTER)
+    return x0, x0 + width
+
+
+def build_listing(entries: list[tuple[str, str]], icons_map: dict[str, str], c: dict, copy: dict) -> tuple[str, float]:
+    rows = max(1, -(-len(entries) // COLUMNS))
     parts = []
-    for index, tech in enumerate(techs):
-        item_x = int(start_x + index * slot_width)
-        icon = build_icon_element(tech, item_x, row_y + 17, ICON_SIZE, icons_map)
-        label = html.escape(tech.upper())
-        font_size = "8.5" if len(tech) > 12 else "9"
+    for col in range(COLUMNS):
+        x0, x1 = column_x(col)
+        parts.append(label(c, x0, HEAD_Y, copy["name"]))
+        parts.append(label(c, x1, HEAD_Y, copy["status"], "end"))
+    parts.append(f'<path d="M{INSET} {RULE_Y}H{WIDTH - INSET}" stroke="{c["line"]}" stroke-width="1"/>')
+    for index, (tech, status) in enumerate(entries):
+        col, row = divmod(index, rows)
+        x0, x1 = column_x(col)
+        y = FIRST_Y + row * PITCH
+        name_room = x1 - x0 - ROW_ICON - 10 - text_width(status, LABEL_SIZE, LABEL_TRACK) - 12
+        name = tech.lower()
+        max_chars = int(name_room // (NAME_SIZE * MONO_ADVANCE))
+        if len(name) > max_chars:
+            name = name[: max_chars - 1] + "\u2026"
+        parts.append(build_icon_element(tech, int(x0), int(y - 4.5 - ROW_ICON / 2), ROW_ICON, icons_map))
         parts.append(
-            f'<g>{icon}'
-            f'<text x="{item_x + 34}" y="{row_y + 35}" fill="currentColor" '
-            f'font-size="{font_size}" font-family="{FONT_MONO}" '
-            f'letter-spacing="0.8">{label}</text></g>'
+            f'<text x="{x0 + ROW_ICON + 10:.1f}" y="{y}" fill="{c["text"]}" font-family=\'{MONO}\' '
+            f'font-size="{NAME_SIZE}">{html.escape(name)}</text>'
         )
-    return "".join(parts)
+        parts.append(label(c, x1, y - 0.5, status, "end", "accent"))
+    last = FIRST_Y + (rows - 1) * PITCH
+    for col in range(1, COLUMNS):
+        gx = column_x(col)[0] - GUTTER / 2
+        parts.append(f'<path d="M{gx:.1f} {RULE_Y + 8}V{last + 4.5}" stroke="{c["line"]}" stroke-width="1"/>')
 
-
-def build_ledger_row(
-    number: str,
-    label: str,
-    note: str,
-    techs: list[str],
-    icons_map: dict[str, str],
-    theme: str,
-    accent: str,
-    row_y: int,
-    start_x: int,
-) -> str:
-    t = THEMES[theme]
-    items = build_ledger_items(techs, icons_map, row_y, start_x)
-    return (
-        f'<g color="{t["text2"]}">'
-        f'<line x1="0" y1="{row_y + 1}" x2="{WIDTH}" y2="{row_y + 1}" stroke="{t["border"]}"/>'
-        f'<line x1="0" y1="{row_y + 1}" x2="48" y2="{row_y + 1}" stroke="{accent}" stroke-width="2"/>'
-        f'<text x="0" y="{row_y + 30}" fill="{t["text2"]}" font-size="10" '
-        f'font-family="{FONT_MONO}" letter-spacing="1">{number}</text>'
-        f'<text x="42" y="{row_y + 30}" fill="{t["text1"]}" font-size="14" '
-        f'font-family="{FONT}" font-weight="650">{html.escape(label)}</text>'
-        f'<text x="42" y="{row_y + 46}" fill="{t["text2"]}" font-size="9" '
-        f'font-family="{FONT_MONO}" letter-spacing="0.8">{html.escape(note)}</text>'
-        f'{items}</g>'
-    )
+    height = last + 4.5 + (FIRST_Y - 13.5 - RULE_Y) + 0.5
+    return "\n  ".join(parts), height
 
 
 def build_svg(recent: list[str], loved: list[str], icons_map: dict[str, str], theme: str, lang: str = "es") -> str:
-    recent_label = "ACTUAL" if lang == "es" else "CURRENT"
-    recent_note = "ACTIVIDAD RECIENTE" if lang == "es" else "RECENT ACTIVITY"
-    loved_label = "BASE" if lang == "es" else "CORE"
-    loved_note = "SIEMPRE A MANO" if lang == "es" else "ALWAYS CLOSE"
-    rel_path = f"assets/stack/stack-{theme}-{lang}.svg"
-    banner = build_svg_banner(rel_path)
-    recent_row = build_ledger_row(
-        "01", recent_label, recent_note, recent, icons_map, theme, ACCENTS[(lang, theme)], 0, 205
-    )
-    loved_row = build_ledger_row(
-        "02", loved_label, loved_note, loved, icons_map, theme, ACCENTS[(lang, theme)], 64, 520
-    )
-
-    return banner + f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-label="Tech Stack">
-  {recent_row}
-  {loved_row}
+    c, copy = palette(theme, lang), COPY[lang]
+    entries = [(t, copy["recent"]) for t in recent] + [(t, copy["loved"]) for t in loved]
+    listing, height = build_listing(entries, icons_map, c, copy)
+    frame = panel(c, copy["count"].format(n=len(entries)), height - 0.5).strip()
+    aria = f'Tech stack. {copy["recent"].capitalize()}: {", ".join(recent)}. {copy["loved"].capitalize()}: {", ".join(loved)}.'
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height:g}" viewBox="0 0 {WIDTH} {height:g}" role="img" aria-label="{html.escape(aria)}">
+  {frame}
+  {listing}
 </svg>
 """
+    assert "\u2014" not in svg and "\u00b7" not in svg
+    return build_svg_banner(f"assets/stack/stack-{theme}-{lang}.svg") + svg
 
 
 def generate_all(recent: list[str] | None = None, loved: list[str] | None = None, icons_map: dict[str, str] | None = None) -> None:
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_dir = STACK_DATA.parent
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     if icons_map is None:
         icons_map, _ = load_tech_icons()
@@ -324,10 +293,10 @@ def generate_all(recent: list[str] | None = None, loved: list[str] | None = None
     for theme in ("dark", "light"):
         for lang in ("es", "en"):
             svg = build_svg(recent, loved, icons_map, theme, lang)
-            out = OUTPUT_DIR / f"stack-{theme}-{lang}.svg"
+            out = output_dir / f"stack-{theme}-{lang}.svg"
             out.write_text(svg, encoding="utf-8")
 
-    print(f"Generated stack SVGs in {OUTPUT_DIR}")
+    print(f"Generated stack SVGs in {output_dir}")
 
 
 if __name__ == "__main__":
