@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="68" viewBox="0 0 840 68" role="img" aria-label="Project 02: LVGL RGB565X Swap (Zephyr) — Contribución mergeada en Zephyr upstream">
-  <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
-  </style>
-  <line x1="0" y1="1" x2="840" y2="1" stroke="#30363d"/>
-  <line x1="0" y1="1" x2="48" y2="1" stroke="#d97757" stroke-width="2"/>
-  <text class="mono" x="0" y="30" fill="#6e7681" font-size="10" letter-spacing="1">02</text>
-  <text class="sans" x="54" y="30" fill="#f0f6fc" font-size="14" font-weight="650">LVGL RGB565X Swap (Zephyr)</text>
-  <text class="sans" x="54" y="50" fill="#8b949e" font-size="12">Contribución mergeada en Zephyr upstream</text>
-  <text class="mono" x="790" y="29" fill="#8b949e" font-size="9" text-anchor="end" letter-spacing="0.8">C / ZEPHYR RTOS</text>
-  <text class="mono" x="790" y="50" fill="#6e7681" font-size="9" text-anchor="end" letter-spacing="0.8">VER REPOSITORIO</text>
-  <text class="sans" x="840" y="51" fill="#d97757" font-size="16" text-anchor="end">↗</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="60" viewBox="0 0 840 60" role="img" aria-label="LVGL RGB565X Swap (Zephyr): Contribución mergeada en Zephyr upstream. zephyrproject-rtos/zephyr, pull request #108610">
+  <path d="M0.5 0V55.5A4 4 0 0 0 4.5 59.5H835.5A4 4 0 0 0 839.5 55.5V0" stroke="#3a2a24" stroke-width="1" fill="none"/>
+  <path d="M24.5 2.49V17.51" stroke="#9198a1" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 5" fill="none"/>
+  <path d="M24.5 17.5H39.51" stroke="#9198a1" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 5" fill="none"/>
+  <text x="47.0" y="22.2" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' xml:space="preserve"><tspan fill="#f0f6fc" font-size="13.5" font-weight="700">LVGL RGB565X Swap (Zephyr)</tspan></text>
+  <text x="47.0" y="40.5" fill="#c9d1d9" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13">Contribución mergeada en Zephyr upstream</text>
+  <text x="560" y="32.3" fill="#c9d1d9" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5">zephyrproject-rtos/zephyr</text>
+  <path d="M819.3 24.0V29.0H810.8M813.8 26.0L810.8 29.0L813.8 32.0" stroke="#d97757" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

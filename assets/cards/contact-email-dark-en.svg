@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="52" viewBox="0 0 840 52" role="img" aria-label="Email: yerayloissanchez@gmail.com — Professional contact">
-  <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
-  </style>
-  <line x1="0" y1="1" x2="840" y2="1" stroke="#30363d"/>
-  <line x1="0" y1="1" x2="28" y2="1" stroke="#ea4335" stroke-width="2"/>
-  <text class="mono" x="0" y="32" fill="#6e7681" font-size="10" letter-spacing="1">01</text>
-  <circle cx="43" cy="28" r="3.5" fill="#ea4335"/>
-  <text class="sans" x="58" y="32" fill="#f0f6fc" font-size="14" font-weight="650">Email</text>
-  <text class="mono" x="178" y="32" fill="#8b949e" font-size="12">yerayloissanchez@gmail.com</text>
-  <text class="mono" x="790" y="31" fill="#6e7681" font-size="9" text-anchor="end" letter-spacing="0.8">PROFESSIONAL CONTACT</text>
-  <text class="sans" x="840" y="33" fill="#ea4335" font-size="16" text-anchor="end">↗</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="86" viewBox="0 0 840 86" role="img" aria-label="Email: yerayloissanchez@gmail.com, Professional contact">
+  <path d="M4.5 10.5A4 4 0 0 0 0.5 14.5V86.0M839.5 86.0V14.5A4 4 0 0 0 835.5 10.5" stroke="#24352a" stroke-width="1" fill="none"/>
+  <g stroke="#24352a" stroke-width="1" fill="none"><path d="M4.5 10.5H742.5M825.0 10.5H835.5"/></g>
+  <text x="20" y="14.1" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="10.5" letter-spacing="0.9" xml:space="preserve"></text>
+  <text x="820" y="14.2" text-anchor="end" fill="#9198a1" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="10.5" letter-spacing="0.9">3 CHANNELS</text>
+  <text x="20.0" y="38" text-anchor="start" fill="#9198a1" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="10.5" letter-spacing="0.9">CHANNEL</text>
+  <text x="176.0" y="38" text-anchor="start" fill="#9198a1" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="10.5" letter-spacing="0.9">HANDLE</text>
+  <text x="478.0" y="38" text-anchor="start" fill="#9198a1" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="10.5" letter-spacing="0.9">USE</text>
+  <path d="M20 48.5H820" stroke="#24352a" stroke-width="1"/>
+  <svg x="20" y="61.0" width="18" height="18" viewBox="0 -31.5 256 256" fill="#f0f6fc"><g><path d="M58.1818182,192.049515 L58.1818182,93.1404244 L27.5066233,65.0770089 L0,49.5040608 L0,174.59497 C0,184.253152 7.82545455,192.049515 17.4545455,192.049515 L58.1818182,192.049515 Z" fill="#4285F4"></path><path d="M197.818182,192.049515 L238.545455,192.049515 C248.203636,192.049515 256,184.224061 256,174.59497 L256,49.5040608 L224.844415,67.3422767 L197.818182,93.1404244 L197.818182,192.049515 Z" fill="#34A853"></path><polygon fill="#EA4335" points="58.1818182 93.1404244 54.0077618 54.4932827 58.1818182 17.5040608 128 69.8676972 197.818182 17.5040608 202.487488 52.4960089 197.818182 93.1404244 128 145.504061"></polygon><path d="M197.818182,17.5040608 L197.818182,93.1404244 L256,49.5040608 L256,26.2313335 C256,4.64587897 231.36,-7.65957557 214.109091,5.28587897 L197.818182,17.5040608 Z" fill="#FBBC04"></path><path d="M0,49.5040608 L26.7588051,69.5731646 L58.1818182,93.1404244 L58.1818182,17.5040608 L41.8909091,5.28587897 C24.6109091,-7.65957557 0,4.64587897 0,26.2313335 L0,49.5040608 Z" fill="#C5221F"></path></g></svg>
+  <text x="48" y="74.5" fill="#f0f6fc" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="13">Email</text>
+  <text x="176" y="74.3" fill="#c9d1d9" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="12.5">yerayloissanchez@gmail.com</text>
+  <text x="478.0" y="73.7" text-anchor="start" fill="#9be9a8" font-family='ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' font-size="10.5" letter-spacing="0.9">PROFESSIONAL CONTACT</text>
+  <path d="M819.3 66V71H810.8M813.8 68L810.8 71L813.8 74" stroke="#9be9a8" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

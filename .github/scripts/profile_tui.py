@@ -95,14 +95,14 @@ def return_glyph(c: dict, cy: float) -> str:
 
 
 def slice_frame(c: dict, first: bool, last: bool, height: float, meta: str) -> str:
-    left, right, r, cut = 0.5, WIDTH - 0.5, RADIUS, 3
-    top_y = BORDER_Y if first else cut
+    left, right, r = 0.5, WIDTH - 0.5, RADIUS
+    top_y = BORDER_Y if first else 0
     bottom = height - 0.5
     lt = f"M{left + r} {top_y}A{r} {r} 0 0 0 {left} {top_y + r}" if first else f"M{left} {top_y}"
     rt = f"V{top_y + r}A{r} {r} 0 0 0 {right - r} {top_y}" if first else f"V{top_y}"
     if last:
         d = f"{lt}V{bottom - r}A{r} {r} 0 0 0 {left + r} {bottom}H{right - r}A{r} {r} 0 0 0 {right} {bottom - r}{rt}"
     else:
-        d = f"{lt}V{height - cut}M{right} {height - cut}{rt}"
+        d = f"{lt}V{height}M{right} {height}{rt}"
     out = f'<path d="{d}" stroke="{c["line"]}" stroke-width="{STROKE}" fill="none"/>'
     return out + ("\n  " + top_border(c, meta) if first else "")

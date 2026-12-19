@@ -1,129 +1,90 @@
-#!/usr/bin/env python3
-"""Generate the editorial project and contact rows used by the profile README."""
-
-from __future__ import annotations
-
 import html
 import json
-from pathlib import Path
+import re
+from profile_tui import ROOT, WIDTH, INSET, MONO, palette, return_glyph, text_width, slice_frame, label
+from generate_featured import slices
 
-
-ROOT = Path(__file__).resolve().parents[2]
-DATA_DIR = ROOT / ".github" / "cards"
-OUTPUT_DIR = ROOT / "assets" / "cards"
-
-WIDTH = 840
-PROJECT_HEIGHT = 68
-CONTACT_HEIGHT = 52
-ACCENTS = {("es", "dark"): "#d97757", ("es", "light"): "#d97757", ("en", "dark"): "#9be9a8", ("en", "light"): "#5c6bc0"}
-
-THEMES = {
-    "dark": {
-        "text": "#f0f6fc",
-        "muted": "#8b949e",
-        "line": "#30363d",
-        "quiet": "#6e7681",
-    },
-    "light": {
-        "text": "#1f2328",
-        "muted": "#59636e",
-        "line": "#d8dee4",
-        "quiet": "#8c959f",
-    },
+CONTACTS = json.loads((ROOT / ".github" / "cards" / "contact.json").read_text(encoding="utf-8"))
+ICONS = ROOT / "assets" / "icons"
+COPY = {
+    "en": {"meta": "3 CHANNELS", "cols": ("CHANNEL", "HANDLE", "USE")},
+    "es": {"meta": "3 CANALES", "cols": ("CANAL", "USUARIO", "USO")},
 }
 
-CONTACT_COLORS = {
-    "email": "#ea4335",
-    "linkedin": "#0a66c2",
-    "github": "#8b949e",
-}
+HEAD_Y = 38
+RULE_Y = 48.5
+BAND = 32
+FIRST_CY = 70
+ICON = 18
+NAME_X = INSET + ICON + 10
+HANDLE_X = 176
+USE_X = 478
+NAME_SIZE, HANDLE_SIZE = 13, 12.5
 
 
-def load_json(name: str) -> list[dict]:
-    with (DATA_DIR / name).open(encoding="utf-8") as source:
-        return json.load(source)
+def icon(name: str, x: float, y: float, fill: str) -> str:
+    raw = (ICONS / name).read_text(encoding="utf-8")
+    raw = re.sub(r"<\?xml[^>]*>|<!--.*?-->", "", raw, flags=re.DOTALL).strip()
+    view_box = re.search(r'viewBox="([^"]+)"', raw).group(1)
+    root_fill = re.search(r'<svg[^>]*?\sfill="([^"]+)"', raw)
+    inner = re.sub(r"^<svg[^>]*>|</svg>$", "", raw, flags=re.DOTALL).strip()
+    inner = re.sub(r">\s+<", "><", inner)
+    colour = fill if not root_fill or root_fill.group(1) == "currentColor" else root_fill.group(1)
+    return f'<svg x="{x}" y="{y}" width="{ICON}" height="{ICON}" viewBox="{view_box}" fill="{colour}">{inner}</svg>'
 
 
-def esc(value: object) -> str:
-    return html.escape(str(value), quote=True)
+def row(contact: dict, c: dict, lang: str, cy: float) -> str:
+    use = contact[f"use_{lang}"].upper()
+    return "\n  ".join([
+        icon(contact["icon"], INSET, cy - ICON / 2, c["text"]),
+        f'<text x="{NAME_X}" y="{cy + 4.5}" fill="{c["text"]}" font-family=\'{MONO}\' font-size="{NAME_SIZE}">{html.escape(contact["channel"])}</text>',
+        f'<text x="{HANDLE_X}" y="{cy + 4.3}" fill="{c["body"]}" font-family=\'{MONO}\' font-size="{HANDLE_SIZE}">{html.escape(contact["handle"])}</text>',
+        label(c, USE_X, cy + 3.7, use, role="accent"),
+        return_glyph(c, cy).strip(),
+    ])
 
 
-def project_stack(project: dict) -> str:
-    labels = [item.get("label", "") for item in project.get("tech", [])]
-    return " / ".join(label.upper() for label in labels if label)
+def frame(c: dict, piece: int, height: float, copy: dict) -> str:
+    out = slice_frame(c, piece == 0, piece == len(CONTACTS) - 1, height, copy["meta"])
+    if piece == 0:
+        cols = copy["cols"]
+        out += "\n  " + "\n  ".join([
+            label(c, INSET, HEAD_Y, cols[0]), label(c, HANDLE_X, HEAD_Y, cols[1]), label(c, USE_X, HEAD_Y, cols[2]),
+            f'<path d="M{INSET} {RULE_Y}H{WIDTH - INSET}" stroke="{c["line"]}" stroke-width="1"/>',
+        ])
+    return out
 
 
-def build_project_row(project: dict, theme_name: str, lang: str, index: int) -> str:
-    theme = THEMES[theme_name]
-    title = esc(project["name"])
-    raw_description = project[f"description_{lang}"]
-    description = esc(raw_description)
-    stack = esc(project_stack(project))
-    accent = ACCENTS[(lang, theme_name)]
-    number = f"{index:02d}"
-    action = "VER REPOSITORIO" if lang == "es" else "VIEW REPOSITORY"
-    aria = esc(f"Project {number}: {project['name']} — {raw_description}")
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{PROJECT_HEIGHT}" viewBox="0 0 {WIDTH} {PROJECT_HEIGHT}" role="img" aria-label="{aria}">
-  <style>
-    .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
-    .mono {{ font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }}
-  </style>
-  <line x1="0" y1="1" x2="{WIDTH}" y2="1" stroke="{theme['line']}"/>
-  <line x1="0" y1="1" x2="48" y2="1" stroke="{accent}" stroke-width="2"/>
-  <text class="mono" x="0" y="30" fill="{theme['quiet']}" font-size="10" letter-spacing="1">{number}</text>
-  <text class="sans" x="54" y="30" fill="{theme['text']}" font-size="14" font-weight="650">{title}</text>
-  <text class="sans" x="54" y="50" fill="{theme['muted']}" font-size="12">{description}</text>
-  <text class="mono" x="790" y="29" fill="{theme['muted']}" font-size="9" text-anchor="end" letter-spacing="0.8">{stack}</text>
-  <text class="mono" x="790" y="50" fill="{theme['quiet']}" font-size="9" text-anchor="end" letter-spacing="0.8">{action}</text>
-  <text class="sans" x="840" y="51" fill="{accent}" font-size="16" text-anchor="end">↗</text>
+def build(piece: int, theme: str, lang: str) -> str:
+    c, copy, contact = palette(theme, lang), COPY[lang], CONTACTS[piece]
+    if piece == 0:
+        cy = FIRST_CY
+        height = cy + BAND / 2
+    elif piece == len(CONTACTS) - 1:
+        cy, height = BAND / 2, BAND / 2 + ICON / 2 + (FIRST_CY - ICON / 2 - RULE_Y) + 0.5
+    else:
+        cy, height = BAND / 2, BAND
+    aria = f'{contact["channel"]}: {contact["handle"]}, {contact[f"use_{lang}"]}'
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height:g}" viewBox="0 0 {WIDTH} {height:g}" role="img" aria-label="{html.escape(aria)}">
+  {frame(c, piece, height, copy)}
+  {row(contact, c, lang, cy)}
 </svg>
 """
-
-
-def build_contact_row(contact: dict, theme_name: str, lang: str, index: int) -> str:
-    theme = THEMES[theme_name]
-    channel = esc(contact["channel"])
-    handle = esc(contact["handle"])
-    raw_purpose = contact[f"use_{lang}"]
-    purpose = esc(raw_purpose.upper())
-    accent = CONTACT_COLORS.get(contact["id"], "#58a6ff")
-    number = f"{index:02d}"
-    aria = esc(f"{contact['channel']}: {contact['handle']} — {raw_purpose}")
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{CONTACT_HEIGHT}" viewBox="0 0 {WIDTH} {CONTACT_HEIGHT}" role="img" aria-label="{aria}">
-  <style>
-    .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
-    .mono {{ font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }}
-  </style>
-  <line x1="0" y1="1" x2="{WIDTH}" y2="1" stroke="{theme['line']}"/>
-  <line x1="0" y1="1" x2="28" y2="1" stroke="{accent}" stroke-width="2"/>
-  <text class="mono" x="0" y="32" fill="{theme['quiet']}" font-size="10" letter-spacing="1">{number}</text>
-  <circle cx="43" cy="28" r="3.5" fill="{accent}"/>
-  <text class="sans" x="58" y="32" fill="{theme['text']}" font-size="14" font-weight="650">{channel}</text>
-  <text class="mono" x="178" y="32" fill="{theme['muted']}" font-size="12">{handle}</text>
-  <text class="mono" x="790" y="31" fill="{theme['quiet']}" font-size="9" text-anchor="end" letter-spacing="0.8">{purpose}</text>
-  <text class="sans" x="840" y="33" fill="{accent}" font-size="16" text-anchor="end">↗</text>
-</svg>
-"""
+    assert "\u2014" not in svg and "\u00b7" not in svg
+    assert text_width(contact["handle"], HANDLE_SIZE, 0) < USE_X - HANDLE_X - 12
+    return svg
 
 
 def generate_all() -> None:
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-    for index, project in enumerate(load_json("projects.json"), start=1):
-        for lang in ("es", "en"):
-            for theme_name in THEMES:
-                filename = f"project-{project['id']}-{theme_name}-{lang}.svg"
-                content = build_project_row(project, theme_name, lang, index)
-                (OUTPUT_DIR / filename).write_text(content, encoding="utf-8")
-
-    for index, contact in enumerate(load_json("contact.json"), start=1):
-        for lang in ("es", "en"):
-            for theme_name in THEMES:
-                filename = f"contact-{contact['id']}-{theme_name}-{lang}.svg"
-                content = build_contact_row(contact, theme_name, lang, index)
-                (OUTPUT_DIR / filename).write_text(content, encoding="utf-8")
+    out = ROOT / "assets" / "cards"
+    out.mkdir(exist_ok=True)
+    projects = json.loads((ROOT / ".github/cards/projects.json").read_text(encoding="utf-8"))
+    for theme in ("dark", "light"):
+        for lang in ("en", "es"):
+            for project, svg in slices(projects, theme, lang):
+                (out / f"project-{project['id']}-{theme}-{lang}.svg").write_text(svg, encoding="utf-8")
+            for i, contact in enumerate(CONTACTS):
+                (out / f"contact-{contact['id']}-{theme}-{lang}.svg").write_text(build(i, theme, lang), encoding="utf-8")
 
 
 if __name__ == "__main__":

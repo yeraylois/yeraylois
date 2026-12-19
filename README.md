@@ -28,11 +28,11 @@
 
 <a id="about-me"></a>
 
-#### 𝐀𝐁𝐎𝐔𝐓 𝐌𝐄
+### Aʙᴏᴜᴛ Mᴇ
 
 Computer Engineering graduate from UDC (2021-2025), focused on embedded systems, automation and execution-oriented developer tooling.
 
-<h4 align="center">𝐆𝐈𝐓𝐇𝐔𝐁 𝐌𝐄𝐓𝐑𝐈𝐂𝐒</h4>
+<h3 align="center">Gɪᴛʜᴜʙ Mᴇᴛʀɪᴄꜱ</h3>
 
 <p align="center">
   <picture>
@@ -41,7 +41,7 @@ Computer Engineering graduate from UDC (2021-2025), focused on embedded systems,
   </picture>
 </p>
 
-#### 𝐖𝐄𝐄𝐊𝐋𝐘 𝐏𝐑𝐎𝐉𝐄𝐂𝐓 𝐒𝐏𝐎𝐓𝐋𝐈𝐆𝐇𝐓
+### Wᴇᴇᴋʟʏ Pʀᴏᴊᴇᴄᴛ Sᴘᴏᴛʟɪɢʜᴛ
 
 <p align="center">
   <a href="https://github.com/yeraylois/zephyr">
@@ -53,7 +53,7 @@ Computer Engineering graduate from UDC (2021-2025), focused on embedded systems,
   </a>
 </p>
 
-#### 𝐂𝐎𝐍𝐓𝐑𝐈𝐁𝐔𝐓𝐈𝐎𝐍 𝐒𝐍𝐀𝐊𝐄
+### Cᴏɴᴛʀɪʙᴜᴛɪᴏɴ Sɴᴀᴋᴇ
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yeraylois/yeraylois/output/github-contribution-grid-snake-dark.svg" />
@@ -61,7 +61,7 @@ Computer Engineering graduate from UDC (2021-2025), focused on embedded systems,
   <img alt="GitHub contribution snake" src="https://raw.githubusercontent.com/yeraylois/yeraylois/output/github-contribution-grid-snake.svg" width="100%" />
 </picture>
 
-#### 𝐓𝐄𝐂𝐇 𝐒𝐓𝐀𝐂𝐊
+### Tᴇᴄʜ Sᴛᴀᴄᴋ
 
 <p align="center">
   <picture>
@@ -71,52 +71,16 @@ Computer Engineering graduate from UDC (2021-2025), focused on embedded systems,
   </picture>
 </p>
 
-#### 𝐅𝐄𝐀𝐓𝐔𝐑𝐄𝐃 𝐏𝐑𝐎𝐉𝐄𝐂𝐓𝐒
+### Fᴇᴀᴛᴜʀᴇᴅ Pʀᴏᴊᴇᴄᴛꜱ
 
 <p align="center">
-  <a href="https://github.com/yeraylois/zephyr">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/project-zephyr_t114-dark-en.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/cards/project-zephyr_t114-light-en.svg" />
-      <img src="./assets/cards/project-zephyr_t114-dark-en.svg" alt="Zephyr T114" width="100%" />
-    </picture>
-  </a>
-  <br/>
-  <a href="https://github.com/zephyrproject-rtos/zephyr/pull/108610">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/project-zephyr_lvgl_upstream-dark-en.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/cards/project-zephyr_lvgl_upstream-light-en.svg" />
-      <img src="./assets/cards/project-zephyr_lvgl_upstream-dark-en.svg" alt="LVGL RGB565X Swap (Zephyr)" width="100%" />
-    </picture>
-  </a>
+<a href="https://github.com/yeraylois/zephyr"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/project-zephyr_t114-dark-en.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/project-zephyr_t114-light-en.svg" /><img align="top" src="./assets/cards/project-zephyr_t114-dark-en.svg" alt="Zephyr T114: T114 Zephyr support &amp; validator" width="100%" /></picture></a><a href="https://github.com/zephyrproject-rtos/zephyr/pull/108610"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/project-zephyr_lvgl_upstream-dark-en.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/project-zephyr_lvgl_upstream-light-en.svg" /><img align="top" src="./assets/cards/project-zephyr_lvgl_upstream-dark-en.svg" alt="LVGL RGB565X Swap (Zephyr): Merged contribution in Zephyr upstream" width="100%" /></picture></a>
 </p>
 
-#### 𝐂𝐎𝐍𝐓𝐀𝐂𝐓
+### Cᴏɴᴛᴀᴄᴛ
 
 <p align="center">
-  <a href="mailto:yerayloissanchez@gmail.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/contact-email-dark-en.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/cards/contact-email-light-en.svg" />
-      <img src="./assets/cards/contact-email-dark-en.svg" alt="Email" width="100%" />
-    </picture>
-  </a>
-  <br/>
-  <a href="https://www.linkedin.com/in/yeray-lois">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/contact-linkedin-dark-en.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/cards/contact-linkedin-light-en.svg" />
-      <img src="./assets/cards/contact-linkedin-dark-en.svg" alt="LinkedIn" width="100%" />
-    </picture>
-  </a>
-  <br/>
-  <a href="https://github.com/yeraylois">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/contact-github-dark-en.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/cards/contact-github-light-en.svg" />
-      <img src="./assets/cards/contact-github-dark-en.svg" alt="GitHub" width="100%" />
-    </picture>
-  </a>
+<a href="mailto:yerayloissanchez@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/contact-email-dark-en.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/contact-email-light-en.svg" /><img align="top" src="./assets/cards/contact-email-dark-en.svg" alt="Email: yerayloissanchez@gmail.com" width="100%" /></picture></a><a href="https://www.linkedin.com/in/yeray-lois"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/contact-linkedin-dark-en.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/contact-linkedin-light-en.svg" /><img align="top" src="./assets/cards/contact-linkedin-dark-en.svg" alt="LinkedIn: Yeray Lois Sánchez" width="100%" /></picture></a><a href="https://github.com/yeraylois"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/contact-github-dark-en.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/contact-github-light-en.svg" /><img align="top" src="./assets/cards/contact-github-dark-en.svg" alt="GitHub: yeraylois" width="100%" /></picture></a>
 </p>
 
 <p align="center">
@@ -142,11 +106,11 @@ Computer Engineering graduate from UDC (2021-2025), focused on embedded systems,
 
 <a id="sobre-mi"></a>
 
-#### 𝐒𝐎𝐁𝐑𝐄 𝐌𝐈
+### Sᴏʙʀᴇ Mɪ
 
 Graduado en Ingeniería Informática por la UDC (2021-2025), enfocado en sistemas embebidos, automatización y desarrollo de herramientas orientadas a ejecución real.
 
-<h4 align="center">𝐌𝐄𝐓𝐑𝐈𝐂𝐀𝐒 𝐆𝐈𝐓𝐇𝐔𝐁</h4>
+<h3 align="center">Mᴇᴛʀɪᴄᴀꜱ Gɪᴛʜᴜʙ</h3>
 
 <p align="center">
   <picture>
@@ -155,7 +119,7 @@ Graduado en Ingeniería Informática por la UDC (2021-2025), enfocado en sistema
   </picture>
 </p>
 
-#### 𝐏𝐑𝐎𝐘𝐄𝐂𝐓𝐎 𝐒𝐄𝐌𝐀𝐍𝐀𝐋
+### Pʀᴏʏᴇᴄᴛᴏ Sᴇᴍᴀɴᴀʟ
 
 <p align="center">
   <a href="https://github.com/yeraylois/zephyr">
@@ -167,7 +131,7 @@ Graduado en Ingeniería Informática por la UDC (2021-2025), enfocado en sistema
   </a>
 </p>
 
-#### 𝐒𝐍𝐀𝐊𝐄 𝐃𝐄 𝐂𝐎𝐍𝐓𝐑𝐈𝐁𝐔𝐂𝐈𝐎𝐍𝐄𝐒
+### Sɴᴀᴋᴇ Dᴇ Cᴏɴᴛʀɪʙᴜᴄɪᴏɴᴇꜱ
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yeraylois/yeraylois/output/github-contribution-grid-snake-dark-es.svg" />
@@ -175,7 +139,7 @@ Graduado en Ingeniería Informática por la UDC (2021-2025), enfocado en sistema
   <img alt="GitHub contribution snake" src="https://raw.githubusercontent.com/yeraylois/yeraylois/output/github-contribution-grid-snake-es.svg" width="100%" />
 </picture>
 
-#### 𝐒𝐓𝐀𝐂𝐊 𝐓𝐄𝐂𝐍𝐎𝐋𝐎𝐆𝐈𝐂𝐎
+### Sᴛᴀᴄᴋ Tᴇᴄɴᴏʟᴏɢɪᴄᴏ
 
 <p align="center">
   <picture>
@@ -185,52 +149,16 @@ Graduado en Ingeniería Informática por la UDC (2021-2025), enfocado en sistema
   </picture>
 </p>
 
-#### 𝐏𝐑𝐎𝐘𝐄𝐂𝐓𝐎𝐒 𝐃𝐄𝐒𝐓𝐀𝐂𝐀𝐃𝐎𝐒
+### Pʀᴏʏᴇᴄᴛᴏꜱ Dᴇꜱᴛᴀᴄᴀᴅᴏꜱ
 
 <p align="center">
-  <a href="https://github.com/yeraylois/zephyr">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/project-zephyr_t114-dark-es.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/cards/project-zephyr_t114-light-es.svg" />
-      <img src="./assets/cards/project-zephyr_t114-dark-es.svg" alt="Zephyr T114" width="100%" />
-    </picture>
-  </a>
-  <br/>
-  <a href="https://github.com/zephyrproject-rtos/zephyr/pull/108610">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/project-zephyr_lvgl_upstream-dark-es.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/cards/project-zephyr_lvgl_upstream-light-es.svg" />
-      <img src="./assets/cards/project-zephyr_lvgl_upstream-dark-es.svg" alt="LVGL RGB565X Swap (Zephyr)" width="100%" />
-    </picture>
-  </a>
+<a href="https://github.com/yeraylois/zephyr"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/project-zephyr_t114-dark-es.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/project-zephyr_t114-light-es.svg" /><img align="top" src="./assets/cards/project-zephyr_t114-dark-es.svg" alt="Zephyr T114: Soporte Zephyr T114 &amp; validador" width="100%" /></picture></a><a href="https://github.com/zephyrproject-rtos/zephyr/pull/108610"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/project-zephyr_lvgl_upstream-dark-es.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/project-zephyr_lvgl_upstream-light-es.svg" /><img align="top" src="./assets/cards/project-zephyr_lvgl_upstream-dark-es.svg" alt="LVGL RGB565X Swap (Zephyr): Contribución mergeada en Zephyr upstream" width="100%" /></picture></a>
 </p>
 
-#### 𝐂𝐎𝐍𝐓𝐀𝐂𝐓𝐎
+### Cᴏɴᴛᴀᴄᴛᴏ
 
 <p align="center">
-  <a href="mailto:yerayloissanchez@gmail.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/contact-email-dark-es.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/cards/contact-email-light-es.svg" />
-      <img src="./assets/cards/contact-email-dark-es.svg" alt="Email" width="100%" />
-    </picture>
-  </a>
-  <br/>
-  <a href="https://www.linkedin.com/in/yeray-lois">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/contact-linkedin-dark-es.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/cards/contact-linkedin-light-es.svg" />
-      <img src="./assets/cards/contact-linkedin-dark-es.svg" alt="LinkedIn" width="100%" />
-    </picture>
-  </a>
-  <br/>
-  <a href="https://github.com/yeraylois">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/contact-github-dark-es.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/cards/contact-github-light-es.svg" />
-      <img src="./assets/cards/contact-github-dark-es.svg" alt="GitHub" width="100%" />
-    </picture>
-  </a>
+<a href="mailto:yerayloissanchez@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/contact-email-dark-es.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/contact-email-light-es.svg" /><img align="top" src="./assets/cards/contact-email-dark-es.svg" alt="Email: yerayloissanchez@gmail.com" width="100%" /></picture></a><a href="https://www.linkedin.com/in/yeray-lois"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/contact-linkedin-dark-es.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/contact-linkedin-light-es.svg" /><img align="top" src="./assets/cards/contact-linkedin-dark-es.svg" alt="LinkedIn: Yeray Lois Sánchez" width="100%" /></picture></a><a href="https://github.com/yeraylois"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/contact-github-dark-es.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/contact-github-light-es.svg" /><img align="top" src="./assets/cards/contact-github-dark-es.svg" alt="GitHub: yeraylois" width="100%" /></picture></a>
 </p>
 
 <p align="center">
