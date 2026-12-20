@@ -120,7 +120,7 @@ def slices(projects: list[dict], theme: str, lang: str) -> list[tuple[dict, str]
             path, kind = source(p, lang)
             aria = f"{p['name']}: {p[f'description_{lang}']}. {path}, {kind.lower()}"
             svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height:g}" viewBox="0 0 {WIDTH} {height:g}" '
-                   f'role="img" aria-label="{html.escape(aria)}">\n  ' + "\n  ".join(body) + "\n</svg>\n")
+                   f'preserveAspectRatio="none" role="img" aria-label="{html.escape(aria)}">\n  ' + "\n  ".join(body) + "\n</svg>\n")
             assert "\u2014" not in svg and "\u00b7" not in svg
             assert height % DOT == 0 and (cy - DOT / 2) % DOT == 0, (height, cy)
             out.append((p, svg))

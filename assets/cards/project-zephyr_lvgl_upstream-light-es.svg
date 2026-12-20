@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="60" viewBox="0 0 840 60" role="img" aria-label="LVGL RGB565X Swap (Zephyr): Contribución mergeada en Zephyr upstream. zephyrproject-rtos/zephyr, pull request #108610">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="60" viewBox="0 0 840 60" preserveAspectRatio="none" role="img" aria-label="LVGL RGB565X Swap (Zephyr): Contribución mergeada en Zephyr upstream. zephyrproject-rtos/zephyr, pull request #108610">
   <path d="M0.5 0V55.5A4 4 0 0 0 4.5 59.5H835.5A4 4 0 0 0 839.5 55.5V0" stroke="#ecd9d1" stroke-width="1" fill="none"/>
   <path d="M24.5 2.49V17.51" stroke="#59636e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 5" fill="none"/>
   <path d="M24.5 17.5H39.51" stroke="#59636e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 5" fill="none"/>

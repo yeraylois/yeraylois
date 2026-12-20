@@ -14,6 +14,7 @@ COPY = {
 HEAD_Y = 38
 RULE_Y = 48.5
 BAND = 32
+MIDDLE_BAND = 56  # Clears a 24 pt image line at the iPhone profile width.
 FIRST_CY = 70
 ICON = 18
 NAME_X = INSET + ICON + 10
@@ -63,9 +64,9 @@ def build(piece: int, theme: str, lang: str) -> str:
     elif piece == len(CONTACTS) - 1:
         cy, height = BAND / 2, BAND / 2 + ICON / 2 + (FIRST_CY - ICON / 2 - RULE_Y) + 0.5
     else:
-        cy, height = BAND / 2, BAND
+        cy, height = MIDDLE_BAND / 2, MIDDLE_BAND
     aria = f'{contact["channel"]}: {contact["handle"]}, {contact[f"use_{lang}"]}'
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height:g}" viewBox="0 0 {WIDTH} {height:g}" role="img" aria-label="{html.escape(aria)}">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height:g}" viewBox="0 0 {WIDTH} {height:g}" preserveAspectRatio="none" role="img" aria-label="{html.escape(aria)}">
   {frame(c, piece, height, copy)}
   {row(contact, c, lang, cy)}
 </svg>
