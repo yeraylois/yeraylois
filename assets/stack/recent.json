@@ -3,16 +3,16 @@
     "Anthropic",
     "Python",
     "JavaScript",
+    "RaspberryPi",
     "MQTT",
-    "MaterialUI",
-    "RaspberryPi"
+    "ESP32"
   ],
   "loved": [
     "Bash",
     "C",
     "Git"
   ],
-  "updated_at": "2026-12-21T10:31:16.745589+00:00",
+  "updated_at": "2026-12-22T10:09:37.716027+00:00",
   "repository_scope": "public-private",
   "repositories_scanned": 42,
   "private_repositories_scanned": 42
