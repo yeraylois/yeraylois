@@ -1,19 +1,19 @@
 {
   "recent": [
-    "Python",
-    "JavaScript",
-    "HTML",
     "Anthropic",
-    "ESP32",
-    "RaspberryPi"
+    "Python",
+    "Shell",
+    "C++",
+    "JavaScript",
+    "HTML"
   ],
   "loved": [
     "Bash",
     "C",
     "Git"
   ],
-  "updated_at": "2026-12-25T10:28:06.263121+00:00",
+  "updated_at": "2026-12-26T09:55:13.260799+00:00",
   "repository_scope": "public-private",
-  "repositories_scanned": 47,
-  "private_repositories_scanned": 47
+  "repositories_scanned": 49,
+  "private_repositories_scanned": 49
 }
